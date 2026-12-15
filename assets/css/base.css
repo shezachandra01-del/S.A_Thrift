@@ -123,6 +123,79 @@ th, td { text-align: left; padding: 12px 14px 12px 0; border-bottom: 1px solid v
 th { font-size: 9px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
 
 @media (max-width: 640px) { .form-grid { grid-template-columns: 1fr; } }
+
+/* Floating AI Chat Widget */
+.sa-chat-fab {
+  position: fixed; right: 22px; bottom: 22px; z-index: 250;
+  width: 52px; height: 52px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--ink); color: #fff;
+  border: 1px solid rgba(255, 255, 255, .18);
+  box-shadow: 0 14px 34px rgba(23, 35, 31, .28);
+  transition: transform .2s ease, background .2s ease;
+}
+.sa-chat-fab:hover { background: var(--terracotta); transform: translateY(-2px); }
+.sa-chat-fab svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+.sa-chat-panel {
+  position: fixed; right: 22px; bottom: 86px; z-index: 250;
+  width: min(370px, calc(100vw - 28px)); height: min(510px, calc(100vh - 116px));
+  display: flex; flex-direction: column;
+  background: var(--paper); color: var(--ink);
+  border: 1px solid var(--line);
+  box-shadow: 0 24px 64px rgba(23, 35, 31, .24);
+}
+.sa-chat-head {
+  padding: 16px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  background: var(--ink); color: #fff;
+}
+.sa-chat-head h2 { font-family: var(--serif); font-size: 22px; color: #fff; margin: 0; line-height: 1; }
+.sa-chat-head small { display: block; margin-top: 4px; font-size: 9px; letter-spacing: .12em; text-transform: uppercase; color: rgba(255, 255, 255, .65); }
+.sa-chat-close { width: 32px; height: 32px; display: grid; place-items: center; color: #fff; }
+.sa-chat-close svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.6; }
+
+.sa-chat-msgs {
+  flex: 1; overflow-y: auto; padding: 16px;
+  display: flex; flex-direction: column; gap: 12px; background: var(--cream);
+}
+.sa-chat-msg {
+  max-width: 86%; padding: 11px 14px; font-size: 12.5px; line-height: 1.55;
+  white-space: pre-line; word-break: break-word;
+}
+.sa-chat-msg.bot { align-self: flex-start; background: #fff; border: 1px solid var(--line); color: var(--ink); }
+.sa-chat-msg.user { align-self: flex-end; background: var(--ink); color: #fff; }
+.sa-chat-links { margin-top: 8px; display: flex; flex-direction: column; gap: 6px; }
+.sa-chat-links a {
+  display: inline-flex; justify-content: space-between; gap: 8px;
+  padding: 6px 10px; background: var(--cream); border: 1px solid var(--line);
+  font-size: 11px; font-weight: 500; color: var(--ink);
+}
+.sa-chat-links a:hover { border-color: var(--ink); }
+
+.sa-chat-chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 16px 10px; background: var(--cream); border-top: 1px solid var(--line); }
+.sa-chat-chips button {
+  padding: 5px 10px; border: 1px solid var(--line); background: #fff;
+  font-size: 10.5px; color: var(--ink); transition: border-color .2s, background .2s;
+}
+.sa-chat-chips button:hover { border-color: var(--ink); background: var(--beige); }
+
+.sa-chat-form {
+  display: flex; align-items: center; gap: 8px; padding: 10px 14px;
+  background: var(--paper); border-top: 1px solid var(--line);
+}
+.sa-chat-form input { flex: 1; min-width: 0; border: 0; padding: 8px 2px; font-size: 12.5px; background: transparent; }
+.sa-chat-form button {
+  padding: 8px 14px; background: var(--ink); color: #fff;
+  font-size: 10px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+}
+.sa-chat-form button:hover { background: var(--terracotta); }
+
+@media (max-width: 520px) {
+  .sa-chat-fab { right: 16px; bottom: 16px; width: 48px; height: 48px; }
+  .sa-chat-panel { right: 14px; bottom: 74px; width: calc(100vw - 28px); height: min(460px, calc(100vh - 96px)); }
+}
+@media print { .sa-chat-fab, .sa-chat-panel { display: none !important; } }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }

@@ -16,6 +16,30 @@
     return { path: parts.join('/'), parts, query: Object.fromEntries(new URLSearchParams(qs || '')) };
   }
 
+  let revealObserver = null;
+  function observeReveals() {
+    if (revealObserver) { revealObserver.disconnect(); revealObserver = null; }
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || typeof IntersectionObserver === 'undefined') return;
+    const blocks = $$('.intro, .story-split, .collection-band, .collections-band, .home-journal, .values, .quotes, .shop-heading, .about-hero, .manifesto, .about-cards, .featured-story, .contact-page', view);
+    const items = $$('.product-card, .depts .dept, .collections li, .posts .post, .values > div, .story-row', view);
+    items.forEach((el, i) => el.style.setProperty('--delay', `${(i % 4) * 70}ms`));
+    const targets = [...blocks, ...items];
+    const vh = window.innerHeight || 800;
+    revealObserver = new IntersectionObserver((entries, obs) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('is-in');
+        obs.unobserve(e.target);
+      });
+    }, { threshold: 0.06, rootMargin: '0px 0px -24px 0px' });
+    targets.forEach((el) => {
+      const top = el.getBoundingClientRect().top;
+      if (top < vh * 0.96) return;
+      el.classList.add('sa-reveal');
+      revealObserver.observe(el);
+    });
+  }
+
   function route() {
     const r = parse();
     const navigated = r.path !== lastPath;
@@ -33,6 +57,10 @@
       closeMenu();
       if ($('#search').open) $('#search').close();
       window.scrollTo(0, 0);
+      view.classList.remove('sa-enter');
+      void view.offsetWidth;
+      view.classList.add('sa-enter');
+      observeReveals();
       if (lastPath !== null) $('h1', view)?.focus({ preventScroll: true });
     } else {
       window.scrollTo(0, scroll);

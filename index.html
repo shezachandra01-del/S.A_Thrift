@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <title>S.A. — Beyond the Ordinary</title>
+  <meta name="description" content="S.A. Beyond the Ordinary, toko fashion kontemporer (situs demonstrasi).">
+  <meta name="theme-color" content="#fbfaf7">
+  <link rel="icon" href="assets/logo/sa-logo.png">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/store.css">
+</head>
+<body>
+  <a class="skip" href="#view">Lompat ke konten</a>
+  <div id="announce" class="announcement" hidden></div>
+  <p id="storage-warning" class="announcement warn" role="alert" hidden>Penyimpanan browser tidak tersedia. Data hilang saat halaman ditutup.</p>
+
+  <header class="site-header">
+    <button id="menu" class="icon-button mobile-only" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Buka menu">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 17h18"/></svg>
+    </button>
+    <a class="brand" href="#/" aria-label="S.A. Beranda">
+      <img class="brand-img" data-logo src="assets/logo/sa-logo.png" alt="S.A. — Beyond the Ordinary" width="408" height="421" hidden>
+      <span data-brand-name>S.A.</span>
+      <small data-brand-tag>BEYOND THE ORDINARY</small>
+    </a>
+    <nav id="nav" class="desktop-nav" aria-label="Utama">
+      <a href="#/shop">Shop</a>
+      <a href="#/women">Women</a>
+      <a href="#/men">Men</a>
+      <a href="#/accessories">Accessories</a>
+      <a href="#/journal">Journal</a>
+      <a href="#/about">About</a>
+      <a href="#/contact">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button id="open-search" class="icon-button" type="button" aria-label="Cari">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+      </button>
+      <a class="icon-button desktop-icon" href="#/wishlist" aria-label="Wishlist">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 5.8c-2-2.2-5.3-1.9-7.1.4L12 8.3l-1.7-2.1C8.5 3.9 5.2 3.6 3.2 5.8c-2 2.2-1.5 5.7.6 7.7L12 21l8.2-7.5c2.1-2 2.6-5.5.6-7.7Z"/></svg>
+        <span class="count" data-count="wishlist" hidden></span>
+      </a>
+      <a class="icon-button desktop-icon" href="admin.html" aria-label="Admin Studio">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.5-4 2.8-6 7-6s6.5 2 7 6"/></svg>
+      </a>
+      <a class="icon-button" href="#/bag" aria-label="Shopping bag">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 13H6L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg>
+        <span class="count" data-count="bag" hidden></span>
+      </a>
+    </div>
+  </header>
+
+  <div id="mobile-menu" class="mobile-menu" aria-hidden="true">
+    <div class="mobile-menu-head">
+      <a class="brand brand-light" href="#/">
+        <span data-brand-name>S.A.</span>
+        <small data-brand-tag>BEYOND THE ORDINARY</small>
+      </a>
+      <button id="close-menu" type="button" aria-label="Tutup menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <nav aria-label="Menu seluler">
+      <a href="#/shop"><span>01</span>Shop</a>
+      <a href="#/women"><span>02</span>Women</a>
+      <a href="#/men"><span>03</span>Men</a>
+      <a href="#/accessories"><span>04</span>Accessories</a>
+      <a href="#/journal"><span>05</span>Journal</a>
+      <a href="#/about"><span>06</span>About</a>
+      <a href="#/contact"><span>07</span>Contact</a>
+    </nav>
+    <div class="mobile-menu-foot">
+      <a href="#/wishlist">Wishlist</a>
+      <a href="admin.html">Admin Studio</a>
+    </div>
+  </div>
+
+  <main id="view" tabindex="-1">
+    <noscript><p class="wrap section">Situs ini memerlukan JavaScript.</p></noscript>
+  </main>
+
+  <footer>
+    <div class="newsletter">
+      <p class="eyebrow">PRIVATE NOTES</p>
+      <h2>Cerita, objek, dan<br>temuan yang tenang.</h2>
+      <form id="newsletter" novalidate>
+        <div class="field">
+          <div class="news-row">
+            <label for="news-email" class="sr">Email</label>
+            <input id="news-email" name="email" type="email" autocomplete="email" placeholder="Alamat email Anda">
+            <button type="submit">Daftar (simulasi) <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5"/></svg></button>
+          </div>
+        </div>
+        <p id="newsletter-done" role="status"></p>
+      </form>
+    </div>
+    <div class="footer-main">
+      <div>
+        <a class="brand brand-light" href="#/">
+          <span data-brand-name>S.A.</span>
+          <small data-brand-tag>BEYOND THE ORDINARY</small>
+        </a>
+        <p>Busana yang dipertimbangkan dengan cermat untuk ritme kehidupan kontemporer.</p>
+      </div>
+      <nav aria-label="Belanja">
+        <h2>Belanja</h2>
+        <a href="#/shop">Shop semua</a>
+        <a href="#/women">Women</a>
+        <a href="#/men">Men</a>
+        <a href="#/accessories">Accessories</a>
+      </nav>
+      <nav aria-label="Layanan">
+        <h2>Informasi</h2>
+        <a href="#/journal">Journal</a>
+        <a href="#/about">About</a>
+        <a href="#/contact">Contact</a>
+        <a href="#/wishlist">Wishlist</a>
+      </nav>
+      <nav aria-label="Studio">
+        <h2>Studio</h2>
+        <a href="admin.html">Admin demo</a>
+        <a href="#/bag">Shopping bag</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <span id="foot-name">S.A. — Beyond the Ordinary</span>
+      <span>Jakarta · Indonesia</span>
+      <span>Situs demonstrasi · Tidak memproses transaksi nyata</span>
+    </div>
+  </footer>
+
+  <dialog id="search" class="search" aria-label="Pencarian">
+    <form id="search-form" role="search">
+      <label for="search-input" class="sr">Cari produk atau artikel</label>
+      <input id="search-input" type="search" placeholder="Cari produk, warna, atau artikel…" autocomplete="off">
+      <button class="btn small" type="submit">Cari</button>
+      <button id="close-search" class="btn ghost small" type="button">Tutup</button>
+    </form>
+    <div id="search-results" aria-live="polite"></div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/js/seed.js"></script>
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/art.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/hero3d.js"></script>
+  <script src="assets/js/pages.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

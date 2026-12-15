@@ -1,0 +1,14 @@
+# Environment & secrets
+.env
+.env.*
+*.key
+*.pem
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+
+# Python test cache
+__pycache__/
+*.pyc
+.pytest_cache/

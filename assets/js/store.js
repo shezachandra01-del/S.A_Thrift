@@ -48,7 +48,13 @@
       const fresh = JSON.stringify(data);
       try { writeRaw(KEY, fresh); cacheRaw = fresh; } catch (e) { cacheRaw = null; }
     } else {
-      cacheRaw = raw;
+      if (data.settings.announcement === 'Toko demonstrasi · Pengiriman simulasi ke seluruh Indonesia') {
+        data.settings.announcement = 'Toko Thrift · Pengiriman simulasi ke seluruh Indonesia';
+        const migrated = JSON.stringify(data);
+        try { writeRaw(KEY, migrated); cacheRaw = migrated; } catch (e) { cacheRaw = raw; }
+      } else {
+        cacheRaw = raw;
+      }
     }
     cache = data;
     return cache;

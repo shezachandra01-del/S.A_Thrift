@@ -100,7 +100,7 @@
 
   const settings = {
     storeName: 'S.A.', tagline: 'Beyond the Ordinary',
-    announcement: 'Toko demonstrasi · Pengiriman simulasi ke seluruh Indonesia',
+    announcement: 'Toko Thrift · Pengiriman simulasi ke seluruh Indonesia',
     heroTitle: 'Beyond the ordinary',
     heroText: 'Siluet cair. Bentuk yang terarah. Studi tentang ketenangan dalam keseharian.',
     aboutText: 'S.A. menghadirkan busana di sekitar satu gagasan: hal sehari-hari bisa dibuat lebih dari biasa.\n\nKetenangan editorial mewah bertemu keringanan gaya kontemporer: siluet bersih, volume yang lembut, dan palet yang saling menyambung antar musim.',
